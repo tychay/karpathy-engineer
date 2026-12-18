@@ -169,5 +169,5 @@ Otherwise, state the phase-4 ladder question count out loud (e.g. "Ladder questi
 
     - **No**: deliver the "End with" content in chat, done.
     - **Conclusions only**: write the "End with" content as a markdown file, location of the user's choosing.
-    - **Full session transcript**: Determine the location of the user's choosing. If it is an existing file, read `templates/grill-me-session-section.md` else `templates/grill-me-session.md`. Copy its structure, and fill it with this session's actual transcript (frame, calibration, every ladder Q&A, asides) plus the "End with" content in its closing callout. Append or Save to the location.
+    - **Full session transcript**: Determine the location of the user's choosing. If it is an existing file, read `templates/grill-me-session-section.md` else `templates/grill-me-session.md`. Copy its structure, and fill it from the visible chat only: each question as asked, its recommended answer, the user's answer verbatim, any aside the agent wrote in the chat, plus the "End with" content in its closing callout. Append or Save to the location.
 </success_criteria>

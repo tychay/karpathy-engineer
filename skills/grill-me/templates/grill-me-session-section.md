@@ -11,7 +11,7 @@
 
 {{User's answer, verbatim, unquoted plain text.}}
 
-> *({{Optional: agent's own internal reasoning/notes between turns — decision-map updates, what was investigated instead of asked, why a question was skipped. Italicized, unquoted, not part of the Q&A transcript itself. Omit if there's nothing worth noting.}})*
+> *({{Optional aside: a note the agent wrote in the chat at this point, copied from the chat (e.g. "checked the code instead of asking"). Italicized. Omit if the chat had none.}})*
 
 {{... more turns ...}}
 
