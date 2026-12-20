@@ -1,3 +1,10 @@
+# karpathy-coder
+
+## Purpose
+
+Vendor the `karpathy-coder` coding-discipline enforcer (assumption linter, complexity checker, diff surgeon, goal verifier, review agent, `/karpathy-check` command, pre-commit hook) inside this plugin, applied alongside `karpathy-engineer`'s own rules during technical work, with its OpenSpec and research-discuss integrations treated as optional.
+
+## Requirements
 ### Requirement: karpathy-coder is vendored wholesale, not installed as a separate plugin
 The `karpathy-coder` skill, its review agent, `/karpathy-check` command, and pre-commit hook SHALL live inside this plugin's own directory tree (`skills/karpathy-coder/`, `agents/`, `commands/`, `hooks/`), not be required as an externally installed plugin.
 

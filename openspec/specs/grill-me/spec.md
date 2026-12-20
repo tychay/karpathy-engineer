@@ -23,11 +23,19 @@ The `grill-me` skill SHALL NOT persist session records by default, and SHALL NOT
 - **THEN** the calling context handles persistence (e.g. a research-discuss document, a plan file) as its own step; `grill-me` does not write to a dedicated session-storage location on its own
 
 ### Requirement: grill-me offers delivery options at session end
-When a grilling session concludes, `grill-me` SHALL determine, per its own "When To Stop" logic, whether the result is delivered as: nothing beyond the chat reply, a plain markdown file, or a `research-discuss`-formatted document — and SHALL ask the user which they want when not already implied by context (e.g. active plan mode).
+When a grilling session concludes, `grill-me` SHALL deliver the result by its "When To Stop" logic: in plan mode the plan itself is the deliverable; otherwise it SHALL state the number of ladder questions asked. With zero ladder questions it SHALL deliver the "End with" content in chat only. With one or more it SHALL always ask whether to save the session and, if yes, whether as conclusions only or as the full session transcript, written to a location of the user's choosing. It SHALL NOT skip this ask on its own judgment.
 
-#### Scenario: Session ends outside of plan mode with no prior context
-- **WHEN** a grilling session reaches a stopping condition and the calling context has not already specified where output goes
-- **THEN** `grill-me` asks the user whether they want no artifact, a markdown file, or a research-discuss record, rather than assuming
+#### Scenario: Session ends outside of plan mode with ladder questions asked
+- **WHEN** a grilling session reaches a stopping condition outside plan mode after one or more ladder questions
+- **THEN** `grill-me` states the ladder question count and asks whether to save the session: no, conclusions only, or full session transcript
+
+#### Scenario: Session ends with no ladder questions
+- **WHEN** a session ends after only framing or calibration, with no ladder question asked
+- **THEN** `grill-me` delivers the "End with" content in chat and does not ask to save
+
+#### Scenario: Session ends in plan mode
+- **WHEN** a grilling session concludes while plan mode is active
+- **THEN** the plan is the deliverable and `grill-me` does not ask to save
 
 ### Requirement: grill-me declares its trigger phrases in frontmatter
 The `grill-me` skill's SKILL.md SHALL declare a `triggers:` frontmatter array containing its known invocation phrases (e.g. "grill me", "stress-test this", "challenge my plan", "interview me"), consumed by this plugin's trigger-map generator.

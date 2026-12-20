@@ -1,3 +1,9 @@
+# karpathy-engineer
+
+## Purpose
+
+Orchestrate rigorous or large work as a 5-phase agile-bucket loop (uncover the goal, plan buckets, fully spec the next bucket with a verification lever and checkpoint, loop until the lever passes, checkpoint with the user), supplying the goal context that the context-free `grill-me` lacks and applying `karpathy-coder` discipline to technical buckets.
+## Requirements
 ### Requirement: karpathy-engineer orchestrates a 5-phase agile-bucket loop
 The `karpathy-engineer` skill SHALL structure work as: (1) uncover the real goal, (2) plan tight agile-bucket specs, (3) fully spec the next bucket including a verification lever and a checkpoint, (4) loop implementation until the verification lever passes, (5) checkpoint with the user before moving to the next bucket.
 
@@ -17,7 +23,7 @@ Because `grill-me` is context-free (see the `grill-me` spec), `karpathy-engineer
 - **THEN** `karpathy-engineer`, not `grill-me`, initiates `opsx:propose` as part of Phase 3/4, because the coding goal — not a grill-me mode flag — determines that chaining
 
 ### Requirement: Every bucket defines a verification lever
-A bucket is not considered fully spec'd until it has an explicit verification lever (evaluation criteria) and a checkpoint for user review, in addition to the implementation plan itself.
+A bucket SHALL NOT be considered fully spec'd until it has an explicit verification lever (evaluation criteria) and a checkpoint for user review, in addition to the implementation plan itself.
 
 #### Scenario: A bucket's plan lacks explicit success criteria
 - **WHEN** `karpathy-engineer` reaches Phase 3 for a bucket and no verification lever has been defined
@@ -36,3 +42,4 @@ The `karpathy-engineer` skill's SKILL.md SHALL declare a `triggers:` frontmatter
 #### Scenario: A user says a declared trigger phrase
 - **WHEN** a user's prompt contains one of `karpathy-engineer`'s declared trigger phrases
 - **THEN** the plugin's `UserPromptSubmit` hook directs the model to invoke `karpathy-engineer`, independent of whether the model would have noticed the phrase in the skill's prose description
+
